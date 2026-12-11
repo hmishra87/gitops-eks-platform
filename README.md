@@ -64,7 +64,8 @@ kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argop
 kubectl wait -n argocd --for=condition=available deploy/argocd-server --timeout=300s
 
 kubectl apply -f argocd/app.yaml
-kubectl apply -f argocd/monitoring.yaml
+kubectl apply -f argocd/monitoring.yaml          # EKS
+# kubectl apply -f argocd/monitoring-local.yaml  # Docker Desktop instead (node-exporter cannot run there)
 ```
 
 ArgoCD UI at https://localhost:8443 (user `admin`):
