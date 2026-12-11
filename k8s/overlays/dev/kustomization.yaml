@@ -5,4 +5,4 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/hmishra87/gitops-eks-platform
-    newTag: 9df0a7bcdf430ee55e38e4836481ad754ef4cc7d
+    newTag: 9b30fc446b7a016cc2d1dc4e60d391bcfb1d535c
