@@ -1,0 +1,18 @@
+# Apply after the monitoring stack is healthy (it installs the ServiceMonitor CRD)
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: gitops-demo
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [dev]
+  selector:
+    matchLabels:
+      app: gitops-demo
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
