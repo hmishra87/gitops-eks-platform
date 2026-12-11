@@ -6,7 +6,7 @@ const counts = new Map();
 function handler(req, res) {
   const path = req.url.split('?')[0];
   const routes = {
-    '/': () => [200, 'application/json', JSON.stringify({ app: 'gitops-demo', version: VERSION })],
+    '/': () => [200, 'application/json', JSON.stringify({ app: 'gitops-demo', version: VERSION, message: 'Deployed automatically by GitOps' })],
     '/health': () => [200, 'application/json', JSON.stringify({ status: 'ok' })],
     '/metrics': () => [200, 'text/plain; version=0.0.4', metrics()],
   };
